@@ -68,8 +68,10 @@
     }
     var dots = '<g fill="#0b3d91"><circle cx="115" cy="35" r="4"/><circle cx="115" cy="48" r="4"/><circle cx="115" cy="61" r="4"/></g>';
     var rows = '<path d="M102 37h26M102 48h26M102 59h26" stroke="#0b3d91" stroke-width="4" stroke-linecap="round"/>';
+    /* 삼성 휴대폰 등은 새로 설치한 앱의 그림을 앱 목록에만 넣기도 해요 */
+    var find = ['홈 화면의 빈 곳을 손가락으로 <b>아래에서 위로</b> 쓸어 올려요. 앱이 모두 나와요.<svg class="spot" viewBox="0 0 150 96" role="img" aria-label="휴대폰 화면을 아래에서 위로 쓸어 올리는 그림"><rect x="3" y="3" width="54" height="90" rx="9" fill="#fff" stroke="#55637a" stroke-width="3"/><path d="M30 78V26M18 39l12-13 12 13" fill="none" stroke="#0b3d91" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>', '「' + NAME + '」 그림을 찾아 <b>길게</b> 눌러요.', '「홈 화면에 추가」를 눌러요.'];
     var L = [], t = '홈 화면에 추가하기', d = '「' + NAME + '」은 휴대폰 홈 화면에 추가해서 써요.', go = '', p = '이미 추가했으면 이 창을 닫고, 홈 화면의 「' + NAME + '」 그림을 눌러 열어 주세요.';
-    if (added) { t = '홈 화면에 추가했어요'; d = '이 창을 닫고, 홈 화면의 「' + NAME + '」 그림을 눌러 열어 주세요.'; p = ''; }
+    if (added) { t = '홈 화면에 추가했어요'; d = '이 창을 닫고, 홈 화면의 「' + NAME + '」 그림을 눌러 열어 주세요.' + (android ? ' 그림이 없으면 아래 순서로 찾아요.' : ''); p = ''; if (android) L = find; }
     else if (inapp) {
       /* 네이버 앱과 카카오톡 안에서는 앱처럼 설치할 수 없어요. 여기서 만든 바로가기는 다시 그 앱 안에서 열려요 */
       t = '먼저 인터넷 앱으로 열어 주세요'; d = '여기서는 홈 화면에 추가할 수 없어요.';
@@ -81,6 +83,7 @@
     else if (ask) { go = '홈 화면에 추가'; L = ['아래 「홈 화면에 추가」를 눌러요.', '물어보는 창에서 「설치」를 눌러요.']; }
     else if (samsung) L = ['화면 <b>오른쪽 아래</b> 끝에 있는 <b>줄 세 개</b> 버튼을 눌러요.' + spot(48, 84, rows), '「현재 페이지 추가」를 눌러요.', '「홈 화면」을 누르고 「추가」를 눌러요.'];
     else L = ['화면 <b>오른쪽 위</b> 끝에 있는 <b>점 세 개</b> 버튼을 눌러요.' + spot(48, 13, dots), '「홈 화면에 추가」를 눌러요.', '「설치」를 눌러요. 「바로가기 만들기」는 누르지 않아요.'];
+    if (android && !inapp && !added) p += ' 그림이 없으면 홈 화면을 아래에서 위로 쓸어 올려 앱 목록에서 찾아 주세요.';
     $('gateT').textContent = t; $('gateD').textContent = d; $('gateP').textContent = p;
     $('gateL').innerHTML = L.map(function (x) { return '<li>' + x + '</li>'; }).join('');
     $('gateGo').textContent = go;
