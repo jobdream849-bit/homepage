@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko" translate="no" data-app="staff">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src https://script.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>잡드림 출퇴근</title>
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#0b3d91">
+<meta name="description" content="잡드림 직원이 출퇴근과 휴가를 기록하는 화면이에요.">
+<meta property="og:title" content="잡드림 출퇴근">
+<meta property="og:description" content="잡드림 직원이 출퇴근과 휴가를 기록하는 화면이에요.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="잡드림 출퇴근">
+<link rel="icon" type="image/png" sizes="192x192" href="../app/icon-192.png">
+<link rel="apple-touch-icon" href="../app/icon-180.png">
+<link rel="stylesheet" href="../app/open.css">
+</head>
+<body>
+<main id="box">
+  <section id="wait" class="full wait" role="status"><div><img src="../app/icon-192.png" alt="" width="88" height="88"><h1>잡드림 출퇴근</h1><p>여는 중이에요.</p></div></section>
+  <section id="slow" class="full" role="alert" hidden><div><h2>여는 데 오래 걸려요</h2><p>인터넷 연결을 확인해 주세요.</p><button type="button" id="re">새로고침</button><a class="b s" href="tel:02-2266-1919">잡드림 담당자에게 전화하기</a></div></section>
+  <section id="need" class="full" hidden><div><img src="../app/icon-192.png" alt="" width="88" height="88"><h2>받은 링크로 열어 주세요</h2><p>잡드림에서 보낸 개인 링크를 눌러 주세요.</p>
+    <form id="needF" novalidate><label for="link">받은 링크 붙여 넣기</label><input id="link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="linkE"><p id="linkE" class="err" role="alert" hidden>링크를 다시 확인해 주세요.</p><button type="submit">열기</button></form>
+    <a class="b s" href="tel:02-2266-1919">잡드림 담당자에게 전화하기</a></div></section>
+  <section id="gate" class="full" hidden><div><img src="../app/icon-192.png" alt="" width="88" height="88"><h1 id="gateT"></h1><p id="gateD"></p><ol id="gateL"></ol><button type="button" id="gateGo"></button><p id="gateP"></p>
+    <div id="gateS"><button type="button" class="t" id="gateOnce">설치가 안 되면 이번만 열기</button><a class="b t" href="tel:02-2266-1919">잡드림 담당자에게 전화하기</a></div></div></section>
+  <section id="framed" class="full" hidden><div><h2>여기서는 열 수 없어요</h2><p>받은 링크를 눌러 다시 열어 주세요.</p></div></section>
+  <noscript><p>이 화면을 열려면 자바스크립트를 켜 주세요.</p></noscript>
+</main>
+<aside id="bar" aria-label="즐겨찾기 안내" hidden><p id="barP"></p><button type="button" id="barX" class="s">닫기</button></aside>
+<script src="../app/open.js"></script>
+</body>
+</html>
