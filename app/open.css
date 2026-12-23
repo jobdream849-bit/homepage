@@ -24,6 +24,8 @@ input{display:block;width:100%;min-height:56px;padding:10px 14px;border:2px soli
 #gate li{position:relative;margin:0 0 14px;padding:3px 0 0 46px;counter-increment:n;font-size:20px}
 #gate li::before{content:counter(n);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;line-height:34px;text-align:center}
 #gate li svg{width:26px;height:26px;margin:0 2px;vertical-align:-6px}
+#gate li .spot{display:block;width:180px;height:auto;margin:10px 0 4px}
+#gate li b{color:var(--blue)}
 #gateS{margin-top:22px;padding-top:6px;border-top:1px solid var(--line)}
 .full .t{min-height:48px;margin-top:4px;padding:6px;border:0;background:none;color:var(--mute);font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 @media (prefers-reduced-motion:no-preference){.wait img{animation:w 1.4s ease-in-out infinite alternate}@keyframes w{to{opacity:.55}}}
